@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Baskerville&display=swap' );
+@import url('https://fonts.googleapis.com/css2?family=Arial+Narrow&display=swap' );
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #E4DCB5;
+    background-image: url(assets/bg.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 30px 50px;
+}
+
+.social-icons a {
+    color: #E4DCB5;
+    border: 1px solid #E4DCB5;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #E4DCB5;
+    color: #A33820;
+    box-shadow: 0 0 10px #E4DCB5;
+}
+
+.art-gallery-title {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    text-align: left;
+}
+
+.art-gallery-title h1 {
+    font-family: "Baskerville", serif;
+    font-size: 80px;
+    font-weight: 500;
+    background: linear-gradient(to right, #E4DCB5, #ff7a00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 0.8;
+    margin-bottom: 10px;
+    letter-spacing: 0px;
+}
+
+.art-gallery-title p {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #E4DCB5;
+    letter-spacing: 2px;
+    margin-top: -15px;
+}
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 70px);
+    gap: 8px;
+    margin-top: 150px;
+    padding-left: 120px;
+    align-content: center;
+}
+
+.div1 {
+    grid-column: span 4 / span 4;
+    grid-row: span 4 / span 4;
+}
+
+.div2 {
+    grid-column: span 3 / span 3;
+    grid-row: span 3 / span 3;
+    grid-column-start: 5;
+}
+
+.div3 {
+    grid-column: span 4 / span 4;
+    grid-row: span 4 / span 4;
+    grid-column-start: 8;
+}
+
+.div4 {
+    grid-column: span 4 / span 4;
+    grid-row: span 3 / span 3;
+    grid-column-start: 1;
+    grid-row-start: 5;
+}
+
+.div5 {
+    grid-column: span 3 / span 3;
+    grid-row: span 5 / span 5;
+    grid-column-start: 5;
+    grid-row-start: 4;
+}
+
+.div6 {
+    grid-column: span 4 / span 4;
+    grid-row: span 3 / span 3;
+    grid-column-start: 8;
+    grid-row-start: 5;
+}
+
+.div7 {
+    grid-column: span 4 / span 4;
+    grid-row: span 4 / span 4;
+    grid-row-start: 8;
+}
+
+.div8 {
+    grid-column: span 3 / span 3;
+    grid-row: span 3 / span 3;
+    grid-column-start: 5;
+    grid-row-start: 9;
+}
+
+.div9 {
+    grid-column: span 4 / span 4;
+    grid-row: span 4 / span 4;
+    grid-column-start: 8;
+    grid-row-start: 8;
+}
+
+div img {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    background-color: transparent;
+    height: 100%;
+    text-align: center;
+    padding: 5px;
+    color: #E4DCB5;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    border-radius: 1px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+div img:hover {
+    transform: scale(1.05);
+    background-color: #E4DCB5;
+}
+
+footer {
+    border-top: 1px solid #E4DCB5;
+    padding: 15px 0;
+    margin-top: 30px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    font-family: "Arial Narrow", sans-serif;
+    font-size: 15px;
+}
+
+nav ul li {
+    margin: 0 40px;
+    position: relative;
+}
+
+nav ul li a {
+    color: #E4DCB5;
+    text-decoration: none;
+    padding-top: 5px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+nav ul li a::before {
+    content: "";
+    position: absolute;
+    top: -17px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #E4DCB5;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover::before {
+    width: 100%;
+}
+
+nav ul li a.active::before {
+    width: 50%;
+    left: 25%;
+}
+
+@media (max-width: 768px) {
+    .parent {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+    }
+
+    .art-gallery-title h1 {
+        font-size: 50px;
+    }
+}

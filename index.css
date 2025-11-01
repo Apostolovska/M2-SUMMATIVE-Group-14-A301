@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Baskerville&display=swap' );
+@import url('https://fonts.googleapis.com/css2?family=Arial+Narrow&display=swap' );
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #E4DCB5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: url(assets/bg.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 30px 50px;
+}
+
+.social-icons a {
+    color: #E4DCB5;
+    border: 1px solid #E4DCB5;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #E4DCB5;
+    color: #A33820;
+    box-shadow: 0 0 10px #E4DCB5;
+}
+
+.hero-text {
+    margin-top: 50px;
+}
+
+.welcome {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+    text-align: left;
+    padding-left: 46%;
+}
+
+h1 {
+    font-family: "Baskerville", serif;
+    font-size: 100px;
+    font-weight: 500;
+    background: linear-gradient(to right, #E4DCB5, #ff7a00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 0.8; 
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.categories {
+    display: flex;
+    padding-left: 40%;
+    gap: 40px;
+    margin-top: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+.divider {
+    width: 1.5px;
+    background-color: #E4DCB5;
+    height: 50px;
+}
+
+.categories p {
+    margin: 6px 0;
+}
+
+footer {
+    border-top: 1px solid #E4DCB5;
+    padding: 15px 0;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    font-family: "Arial Narrow", sans-serif;
+    font-size: 15px;
+}
+
+nav ul li {
+    margin: 0 40px;
+    position: relative;
+}
+
+nav ul li a {
+    color: #E4DCB5;
+    text-decoration: none;
+    padding-top: 5px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+nav ul li a::before {
+    content: "";
+    position: absolute;
+    top: -17px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #E4DCB5;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover::before {
+    width: 100%;
+}
+
+nav ul li a.active::before {
+    width: 50%;
+    left: 25%;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 60px;
+    }
+    .categories {
+        flex-direction: column;
+        gap: 20px;
+    }
+    nav ul li {
+        margin: 0 20px;
+    }
+}

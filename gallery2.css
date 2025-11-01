@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Baskerville&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Arial+Narrow&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: #fff;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 30px 50px;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 10%, transparent 90%);
+}
+
+.social-icons a {
+  color: #E4DCB5;
+  border: 1px solid #E4DCB5;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 15px;
+  transition: all 0.3s;
+}
+
+.social-icons a:hover {
+  background-color: #E4DCB5;
+  color: #A33820;
+  box-shadow: 0 0 10px #E4DCB5;
+}
+
+@keyframes tonext {
+  75% { left: 0; }
+  95% { left: 100%; }
+  98% { left: 100%; }
+  99% { left: 0; }
+}
+
+@keyframes tostart {
+  75% { left: 0; }
+  95% { left: -200%; }
+  98% { left: -200%; }
+  99% { left: 0; }
+}
+
+@keyframes snap {
+  96% { scroll-snap-align: center; }
+  97% { scroll-snap-align: none; }
+  99% { scroll-snap-align: none; }
+  100% { scroll-snap-align: center; }
+}
+
+.carousel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.carousel__viewport {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow:hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  counter-reset: item;
+}
+
+.carousel__slide {
+  position: relative;
+  flex: 0 0 100vw;
+  height: 100vh;
+  scroll-snap-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  counter-increment: item;
+}
+
+.slide1 {
+  background-image: url(assets/Medieval\ Kiosk\ thumb.png);
+}
+.slide2 {
+  background-image: url(assets/Slime.png);
+}
+.slide3 {
+  background-image: url(assets/Fenty\ Beauty.png);
+}
+.slide4 {
+     background-image: url(assets/anteiku\ thumbnail.png); 
+}
+.slide5 {
+     background-image: url(assets/portrait.png); 
+}
+.slide6 {
+     background-image: url(assets/love\ birds.jpg); 
+}
+.slide7 {
+     background-image: url(assets/thumbnail\ 3d\ animation\ kiosk.jpg); 
+}
+.slide8 {
+     background-image: url(assets/IMG_4492\ \(1\).jpeg); 
+}
+.slide9 {
+     background-image: url(assets/gallery1.jpg); 
+}
+
+
+.carousel__slide::before {
+  content: "meow " counter(item);
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  color: transparent;
+}
+
+.carousel__snapper {
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .carousel__snapper {
+    animation-name: tonext, snap;
+    animation-timing-function: ease;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+  }
+
+  .carousel__slide:last-child .carousel__snapper {
+    animation-name: tostart, snap;
+  }
+}
+
+.carousel:hover .carousel__snapper,
+.carousel:focus-within .carousel__snapper {
+  animation-name: none;
+}
+
+.carousel__navigation {
+  position: absolute;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.carousel__navigation-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem; /* space between dots */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.carousel__navigation-item {
+  display: inline-block;
+}
+
+.carousel__navigation-button {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  background-color: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  margin: 0;
+  text-indent: -9999px;
+  transition: transform 0.2s, background-color 0.2s;
+  cursor: pointer;
+}
+
+.carousel__navigation-button:hover {
+  background-color: #fff;
+  transform: scale(1.2);
+}
+
+.carousel__prev,
+.carousel__next {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #fff;
+  font-size: 0;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.carousel__prev { left: 1rem; }
+.carousel__next { right: 1rem; }
+
+.carousel__prev::before,
+.carousel__next::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5rem;
+  height: 5rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: translate(-50%, -50%);
+}
+
+.carousel__prev::before {
+  background-image: url(assets/right.png);
+}
+.carousel__next::before {
+  background-image: url(assets/left.png);
+}
+
+footer {
+  background-color: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid #E4DCB5;
+  padding: 15px 0;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+footer nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  font-family: "Arial Narrow", sans-serif;
+  font-size: 15px;
+}
+
+footer nav ul li {
+  margin: 0 40px;
+  position: relative;
+}
+
+footer nav ul li a {
+  color: #E4DCB5;
+  text-decoration: none;
+  padding-top: 5px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+footer nav ul li a::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #E4DCB5;
+  transition: all 0.3s ease;
+}
+
+footer nav ul li a:hover::before {
+  width: 100%;
+}
+
+footer nav ul li a.active::before {
+  width: 50%;
+  left: 25%;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 60px;
+  }
+  .artist-description {
+    font-size: 16px;
+  }
+  footer nav ul li {
+    margin: 0 20px;
+  }
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+main {
+  padding-bottom: 90px;
+}
+
+.ytlink{
+    text-decoration: underline;
+    font-family: "Arial Narrow";
+    font-size: 1.2rem;
+    font-weight: 300;
+    text-align: right;
+    color: #E4DCB5;
+}
+.slide-content {
+  border-radius: 20px;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  background-size: auto;
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  text-align: right;
+  color: #E4DCB5;
+  text-shadow: 0 0 10px rgba(0,0,0,0.6);
+  z-index: 10;
+  max-width: 35%;
+}
+
+.slide-content h2 {
+  font-family: "Baskerville";
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+
+.slide-content p {
+  font-family: "Arial Narrow";
+  font-size: 1.2rem;
+  font-weight: 300;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .slide-content h2 {
+    font-size: 2rem;
+  }
+  .slide-content p {
+    font-size: 1rem;
+  }
+}
